@@ -17,16 +17,19 @@ the site is plain HTML, CSS and JavaScript, with all images stored locally in `a
 - IMAGE_SOURCES.md: Photography sources and licensing notes
 
 ## Contact form (Formspree)
-The form in contact.html is built for Formspree but is not connected yet.
-To activate it:
-1. Create a form at https://formspree.io and copy its form ID.
-2. In contact.html, replace `YOUR_FORM_ID` in the form action with that ID.
-3. Submit a test inquiry and confirm it arrives, and that the sender lands on
-   the thank-you page (the `_next` field already points there).
+The form in contact.html is connected to Formspree and live.
+- Form name: "ACCN Website Inquiries"
+- Form ID: `xbgovqkq` (endpoint https://formspree.io/f/xbgovqkq)
+- Submissions are delivered to the ACCN inbox, accnnetwork.ca@gmail.com.
+- The account is on Formspree's free plan (50 submissions per month).
+- After submitting, senders land on the thank-you page (the `_next` field
+  points there).
+If the form is ever replaced, update the form action in contact.html with the
+new form ID and submit a test inquiry to confirm delivery.
 
 ## Before wider promotion
 1. Confirm ACCN contact details, board approvals and program wording.
-2. Activate and test the Formspree contact form (above).
+2. ~~Activate and test the Formspree contact form~~ — done 30 November 2026.
 3. Configure the organizational domain and HTTPS, if a custom domain is adopted.
 4. Review photography licenses and credits (IMAGE_SOURCES.md).
 5. Test mobile behaviour, accessible navigation, form submissions and images.
