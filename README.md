@@ -9,7 +9,7 @@ Home, About, Programs, Leadership, Get Involved, Contact, Privacy and Photo Cred
 
 ## Local development
 Run python3 -m http.server 8000 from the repository root, then open http://localhost:8000 .
-The ACCN_Single_File_Preview.html file provides an offline homepage review.
+All site photographs are included in the repository for local preview.
 
 ## Deployment
 Read DEPLOYMENT.md. Verify contacts, approval status, privacy practices and live form submissions before public launch. Image sources and license notes are in IMAGE_SOURCES.md.
