@@ -226,3 +226,58 @@ body:not(.accn-editorial-home) .page-intro h1{font-size:clamp(58px,6.6vw,98px)}
 .faq-item p{font-size:15px;line-height:1.8;color:#526258;padding:0 44px 24px 0}
 .faq-item p a{color:#1b5b40;font-weight:700}
 @media(max-width:550px){.faq-item{padding:0 19px}.faq-item p{padding-right:0}}
+
+/* ============================================================
+   Motion layer (2026-12-10): hero life, pillar marquee,
+   micro-interactions, parallax. All disabled under
+   prefers-reduced-motion.
+   ============================================================ */
+/* Hero photo: slow cinematic drift */
+@keyframes accn-kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.1) translateY(-1.5%)}}
+.human-hero-photo{animation:accn-kenburns 26s ease-in-out infinite alternate;will-change:transform}
+
+/* Hero entrance: staggered rise on load */
+@keyframes accn-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.human-hero-content>.hero-eyebrow{animation:accn-rise .9s .1s cubic-bezier(.22,.61,.36,1) both}
+.human-hero-content>h1{animation:accn-rise 1s .25s cubic-bezier(.22,.61,.36,1) both}
+.human-hero-content>p{animation:accn-rise 1s .45s cubic-bezier(.22,.61,.36,1) both}
+.human-hero-content>.hero-actions{animation:accn-rise 1s .62s cubic-bezier(.22,.61,.36,1) both}
+.human-hero-content>.hero-open{animation:accn-rise 1s .78s cubic-bezier(.22,.61,.36,1) both}
+
+/* Pillar marquee */
+.pillar-marquee{background:linear-gradient(90deg,#e2a63d,#f0bd5d 50%,#e2a63d);color:#12352a;overflow:hidden;padding:15px 0;border-block:1px solid #c98f2e}
+.marquee-track{display:flex;width:max-content;animation:accn-marquee 30s linear infinite}
+.pillar-marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-seq{display:flex;align-items:center;gap:34px;padding-right:34px}
+.marquee-seq span{font:800 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.marquee-seq i{font-style:normal;font-size:12px;color:#7a5a17}
+@keyframes accn-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Micro-interactions: arrows slide, buttons shine */
+.text-action span,.inline-link b,.cp-copy strong b,.button span,.primary-action span,.ghost-action span{display:inline-block;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.text-action:hover span,.inline-link:hover b,.accn-program:hover .cp-copy strong b,.button:hover span,.primary-action:hover span,.ghost-action:hover span{transform:translateX(5px)}
+.quick-arrow{transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.quick-link:hover .quick-arrow{transform:translate(4px,-4px)}
+.primary-action,.button-dark,.button-gold{position:relative;overflow:hidden}
+.primary-action::after,.button-dark::after,.button-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.primary-action:hover::after,.button-dark:hover::after,.button-gold:hover::after{transform:translateX(120%)}
+.accn-program:hover .cp-photo img,.program-tile:hover .tile-photo img{transform:scale(1.06)}
+.cp-photo img,.tile-photo img{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+
+/* Parallax photos get headroom so movement never shows gaps */
+.spotlight-photo img,.essay-photo img,.wide-image img{transform:scale(1.14);will-change:transform}
+
+/* Sticky header compacts once you scroll */
+body:not(.accn-editorial-home) .header-inner{transition:min-height .3s ease}
+body:not(.accn-editorial-home).scrolled .header-inner{min-height:64px}
+body:not(.accn-editorial-home).scrolled .site-header{box-shadow:rgba(7,40,31,.28) 0 10px 32px}
+
+/* Target numbers pop as they land */
+.target-stat.in .target-number{animation:accn-pop .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes accn-pop{0%{transform:scale(.92)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+
+@media(prefers-reduced-motion:reduce){
+  .human-hero-photo,.human-hero-content>*,.marquee-track,.target-stat.in .target-number{animation:none!important}
+  .spotlight-photo img,.essay-photo img,.wide-image img{transform:none}
+  .primary-action::after,.button-dark::after,.button-gold::after{display:none}
+}
