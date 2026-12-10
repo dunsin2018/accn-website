@@ -83,3 +83,81 @@ body:not(.accn-editorial-home) .page-intro .narrow>p:not(.overline){color:#4c645
 body:not(.accn-editorial-home) .primary-nav.open{background:#0b3027}
 body:not(.accn-editorial-home) .primary-nav.open a:not(.contact-nav){color:white}
 @media(max-width:830px){body:not(.accn-editorial-home) .menu-button{background:#fff;border:0}}
+
+/* ============================================================
+   Design refinement layer (2026-12-10)
+   Patterns adapted from the awesome-design-md reference library
+   (warm editorial canvas + hairlines; softly rounded photo cards
+   with a single hover shadow tier; pill chips), re-skinned in
+   ACCN's own deep green and gold. No brand identity reproduced.
+   ============================================================ */
+:root{
+  --canvas:#faf9f4;            /* warm ivory paper instead of stark white */
+  --card:#fff;
+  --hairline:#e3e1d5;          /* warm hairline */
+  --radius-card:16px;
+  --radius-control:12px;
+  --shadow-float:rgba(11,48,39,.05) 0 0 0 1px,rgba(11,48,39,.06) 0 2px 6px,rgba(11,48,39,.10) 0 10px 24px;
+}
+body{background:var(--canvas);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-rendering:optimizeLegibility}
+::selection{background:#f0d9a8;color:#14352a}
+
+/* Buttons and actions: softened corners, gentle lift on hover */
+.button,.primary-action,.ghost-action,.outline-white,.light-button,.contact-nav,.form-submit{
+  border-radius:var(--radius-control);
+  transition:background .2s,color .2s,box-shadow .25s,transform .25s}
+.button:hover,.primary-action:hover,.form-submit:hover{box-shadow:var(--shadow-float);transform:translateY(-1px)}
+.text-action,.inline-link{text-underline-offset:4px}
+
+/* Cards: rounded photo cards, one shadow tier, photography carries the colour */
+.accn-program,.program-tile,.two-cards article,.involvement-grid article{
+  border-radius:var(--radius-card);overflow:hidden;background:var(--card);
+  border:1px solid var(--hairline);
+  transition:box-shadow .3s,transform .3s}
+.accn-program:hover,.program-tile:hover,.involvement-grid article:hover{
+  box-shadow:var(--shadow-float);transform:translateY(-3px)}
+.cp-photo,.tile-photo,.involve-image{border-radius:0}
+.cp-number{border-radius:999px;box-shadow:rgba(11,48,39,.12) 0 2px 8px}
+.leader-list,.names-panel,.form-card,.info-panel{
+  border-radius:var(--radius-card);border:1px solid var(--hairline)}
+.names-panel,.info-panel{background:#f4f2ea}
+.form-card{box-shadow:rgba(11,48,39,.05) 0 1px 2px,rgba(11,48,39,.05) 0 12px 32px}
+
+/* Filter chips: pill pattern */
+.filter-chip{border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.filter-chip:hover{box-shadow:rgba(11,48,39,.08) 0 2px 8px}
+
+/* Form controls: rounded, calm focus ring in brand green */
+.form-card input:not([type=checkbox]),.form-card select,.form-card textarea{
+  border-radius:10px;transition:border-color .2s,box-shadow .2s}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{
+  outline:none;border-color:#2b7a55;box-shadow:0 0 0 3px rgba(43,122,85,.18)}
+a:focus-visible,button:focus-visible{border-radius:6px}
+
+/* Sticky header on subpages: soft separation from content */
+body:not(.accn-editorial-home) .site-header{box-shadow:rgba(7,40,31,.18) 0 6px 24px}
+.primary-nav a:not(.contact-nav){transition:color .2s}
+.accn-editorial-home .primary-nav a:not(.contact-nav):hover{color:#f7dc9c}
+
+/* Quick-link band: warm hover wash */
+.quick-link{transition:background .25s}
+.quick-link:hover{background:rgba(255,255,255,.045)}
+
+/* Mission / work sections sit on the warm canvas; cards stay white */
+.accn-mission{background:var(--canvas)}
+.accn-work{background:#f3f1e9}
+.accn-values{background:var(--canvas)}
+.accn-leadership{background:#eef0e6}
+.leadership-teaser,.leadership-story{background:var(--canvas)}
+.pathways{background:var(--canvas)}
+.page-intro{background:#f1efe6}
+
+/* Footer: fine gold keyline over the deep green */
+.site-footer{border-top:3px solid var(--gold)}
+
+/* Respect reduced motion for the new lifts */
+@media(prefers-reduced-motion:reduce){
+  .button,.primary-action,.form-submit,.accn-program,.program-tile,.involvement-grid article{transition:none}
+  .button:hover,.primary-action:hover,.form-submit:hover,
+  .accn-program:hover,.program-tile:hover,.involvement-grid article:hover{transform:none}
+}
