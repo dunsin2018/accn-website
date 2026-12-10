@@ -19,3 +19,42 @@ function initAccn(){
       form.appendChild(note);}})}
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccn, {once:true}); else initAccn();
+
+/* Round 2: scroll-in reveal + count-up targets.
+   Progressive enhancement only; respects reduced motion. */
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll(
+    '.accn-mission-content,.quick-link,.work-intro,.accn-program,.targets-head,.target-stat,.spotlight-copy,.accn-values-grid article,.leader-layout>div,.leader-list,.accn-action-inner,.program-tile,.involvement-grid article,.two-cards article,.principles article,.founder-list article,.form-card,.info-panel'
+  );
+  if(!reduced && 'IntersectionObserver' in window){
+    targets.forEach((el,i)=>{
+      el.classList.add('reveal');
+      const sibs = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      if(sibs>0 && sibs<5) el.classList.add('reveal-d'+sibs);
+    });
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(el=>io.observe(el));
+  }
+  const counters = document.querySelectorAll('[data-count]');
+  if(counters.length && !reduced && 'IntersectionObserver' in window){
+    const cio = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        const end = parseInt(e.target.dataset.count,10);
+        const dur = 1400, t0 = performance.now();
+        const tick = now=>{
+          const p = Math.min((now-t0)/dur,1);
+          const eased = 1-Math.pow(1-p,3);
+          e.target.textContent = String(Math.round(end*eased));
+          if(p<1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },{threshold:.4});
+    counters.forEach(c=>{ c.textContent='0'; cio.observe(c); });
+  }
+})();

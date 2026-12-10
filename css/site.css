@@ -161,3 +161,48 @@ body:not(.accn-editorial-home) .site-header{box-shadow:rgba(7,40,31,.18) 0 6px 2
   .button:hover,.primary-action:hover,.form-submit:hover,
   .accn-program:hover,.program-tile:hover,.involvement-grid article:hover{transform:none}
 }
+
+/* ============================================================
+   Round 2 (2026-12-10): bigger type scale, planning-targets
+   band with count-up numbers, scroll-in reveal motion.
+   ============================================================ */
+/* Bigger, more confident type scale */
+.accn-mission h2,.work-intro h2,.accn-values h2,.leader-layout h2{font-size:clamp(42px,4.6vw,68px);line-height:1.08}
+.accn-mission p{font-size:18.5px}
+.work-intro>p{font-size:16px}
+.spotlight-copy h2{font-size:clamp(44px,4.8vw,72px)}
+.accn-action h2{font-size:clamp(50px,5.6vw,84px)}
+body:not(.accn-editorial-home) .page-intro h1{font-size:clamp(58px,6.6vw,98px)}
+.intro-grid h2,.image-text h2,.section-heading h2,.leadership-teaser h2,.image-essay h2{font-size:clamp(42px,4.6vw,68px);line-height:1.12}
+.section{padding:118px 0}
+.accn-work,.accn-values{padding:110px 0}
+.accn-mission{padding:112px 20px 114px}
+
+/* Planning-targets band */
+.accn-targets{background:var(--deep);color:#fff;padding:104px 0 96px}
+.targets-head{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:56px}
+.targets-head h2{font:900 clamp(42px,4.6vw,68px)/1.08 Arial,Helvetica,sans-serif;letter-spacing:-.05em;margin-top:17px;color:#fff}
+.targets-head h2 em{font-style:normal;color:#efc275}
+.targets-head>p{color:#cfe0d2;font-size:15.5px;line-height:1.78;max-width:450px;padding-bottom:8px}
+.targets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #3d5c4e}
+.target-stat{padding:38px 30px 8px 0;border-right:1px solid #3d5c4e;margin-right:30px}
+.target-stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.target-number{display:flex;align-items:baseline;gap:8px;font:900 clamp(56px,5.4vw,84px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;color:#f0bd5d}
+.target-plus{font-size:.55em;color:#9db8a8;font-weight:700}
+.target-stat strong{display:block;font-size:16px;margin:18px 0 9px;color:#fff}
+.target-stat p{font-size:13.5px;line-height:1.7;color:#c3d6c8;max-width:250px}
+.targets-link{color:#f7dc9c;border-bottom-color:#8a6d2f;margin-top:48px}
+.targets-link:hover{color:#fff}
+@media(max-width:1020px){.targets-grid{grid-template-columns:repeat(2,1fr)}.target-stat{border-bottom:1px solid #3d5c4e;padding-bottom:30px}.target-stat:nth-child(2){border-right:0;margin-right:0}.target-stat:nth-child(3),.target-stat:nth-child(4){border-bottom:0}}
+@media(max-width:830px){.targets-head{flex-direction:column;align-items:flex-start}.accn-targets{padding:76px 0 70px}}
+@media(max-width:550px){.targets-grid{grid-template-columns:1fr}.target-stat{border-right:0;margin-right:0;padding-right:0}.target-stat:nth-child(3){border-bottom:1px solid #3d5c4e}}
+
+/* Scroll-in reveal (classes added by JS only — content is
+   fully visible when JavaScript is off) */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}.reveal-d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
