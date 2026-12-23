@@ -16,23 +16,17 @@ the site is plain HTML, CSS and JavaScript, with all images stored locally in `a
 - assets/: ACCN branding and locally stored photographs
 - IMAGE_SOURCES.md: Photography sources and licensing notes
 
-## Contact form (Formspree)
-The form in contact.html is connected to Formspree and live.
-- Form name: "ACCN Website Inquiries"
-- Form ID: `xbgovqkq` (endpoint https://formspree.io/f/xbgovqkq)
-- Submissions are delivered to the ACCN inbox, accnnetwork.ca@gmail.com.
-- The account is on Formspree's free plan (50 submissions per month).
-- After submitting, senders land on the thank-you page (the `_next` field
-  points there).
-If the form is ever replaced, update the form action in contact.html with the
-new form ID and submit a test inquiry to confirm delivery.
+## Contact form (AppDeploy)
+All 15 general-inquiry topics use the same public endpoint, without visitor sign-in: https://api-v2.appdeploy.ai/app/accn-education-workforce-intake-3j5vx2/api/inquiries.
+Submissions are saved in a private database and the verified ACCN staff mailbox (accnnetwork.ca@gmail.com) receives an email notification with the topic and reference. The staff-only Website inquiries view shows the message, sender, notification status, retry control and test cleanup. Email failures do not erase saved inquiries. No general-inquiry acknowledgement email is sent to the visitor; the website confirms the saved reference instead.
+Alternate form: https://accn-education-workforce-intake-3j5vx2.v2.appdeploy.ai/#inquiry
+The old Formspree endpoint is no longer used by the public website. Any earlier inquiries must be checked separately in the previous Formspree dashboard.
 
 ## Before wider promotion
 1. Confirm ACCN contact details, board approvals and program wording.
-2. ~~Activate and test the Formspree contact form~~ — done 30 November 2026.
+2. Verify a saved inquiry and the ACCN inbox notification.
 3. Configure the organizational domain and HTTPS, if a custom domain is adopted.
 4. Review photography licenses and credits (IMAGE_SOURCES.md).
 5. Test mobile behaviour, accessible navigation, form submissions and images.
 
-This site does not imply incorporation, charity registration or a guaranteed
-service capacity, and its wording must keep saying so until those are in place.
+ACCN is a registered nonprofit, not a registered charity. The website does not guarantee service capacity or charitable receipting.

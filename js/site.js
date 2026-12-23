@@ -8,15 +8,58 @@ function initAccn(){
   filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});cards.forEach(c=>c.hidden=btn.dataset.filter!=='All' && c.dataset.group!==btn.dataset.filter)}));
   document.querySelectorAll('[data-year]').forEach(e=>e.textContent=String(new Date().getFullYear()));
   const topic=document.querySelector('#topicSelect');if(topic){const query=new URLSearchParams(location.search).get('topic');if(query){const found=[...topic.options].find(o=>o.value.toLowerCase()===query.toLowerCase());if(found)topic.value=found.value; else if(query.toLowerCase().includes('community'))topic.value='Community support'; else if(query.toLowerCase().includes('culture'))topic.value='Culture and events'}}
-  const form=document.querySelector('#accnForm');
-  if(form){form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('.form-submit');const original=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.textContent='Sending…'}
-    form.querySelector('.form-error')?.remove();
-    try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-      if(res.ok){const next=form.querySelector('input[name="_next"]')?.value||'thank-you.html';window.location.href=next;return}
-      throw new Error('submit failed');
-    }catch(err){if(btn){btn.disabled=false;btn.innerHTML=original}
-      const note=document.createElement('p');note.className='form-small form-error';note.setAttribute('role','alert');note.textContent='Sorry — your inquiry could not be sent just now. Please try again in a moment.';
-      form.appendChild(note);}})}
+  const form = document.querySelector('#accnForm');
+  if (form) {
+    const btn = form.querySelector('.form-submit');
+    const fallback = form.querySelector('#alternate-inquiry');
+    const syncFallback = () => { if (fallback && topic) fallback.href = 'https://accn-education-workforce-intake-3j5vx2.v2.appdeploy.ai/#inquiry?topic=' + encodeURIComponent(topic.value); };
+    topic?.addEventListener('change', syncFallback);
+    syncFallback();
+    let requestId = null;
+    let previousInput = '';
+    if (btn) btn.disabled = false;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (btn?.disabled) return;
+      if (!form.reportValidity()) return;
+      const original = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      form.querySelector('.form-error')?.remove();
+      const fields = new FormData(form);
+      const input = {name:String(fields.get('name')||''),email:String(fields.get('email')||''),topic:String(fields.get('topic')||''),message:String(fields.get('message')||''),website:String(fields.get('website')||''),consent:fields.get('privacy-acknowledged')==='yes'};
+      const signature = JSON.stringify(input);
+      if (!requestId || signature !== previousInput) { requestId = crypto.randomUUID(); previousInput = signature; }
+      let errorMessage = '';
+      try {
+        const res = await fetch(form.dataset.endpoint, {method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({...input,requestId}),credentials:'omit'});
+        const payload = await res.json();
+        if (!res.ok || payload.saved !== true || typeof payload.reference !== 'string') {
+          errorMessage = typeof payload.error === 'string' ? payload.error : typeof payload.message === 'string' ? payload.message : '';
+          throw new Error('Unconfirmed save');
+        }
+        const panel = document.createElement('div');
+        panel.setAttribute('role','status');
+        const title = document.createElement('h2');
+        title.textContent = 'Thank you for reaching out.';
+        const message = document.createElement('p');
+        message.textContent = 'Your inquiry has been saved for ACCN staff review. Keep your reference number.';
+        const ref = document.createElement('p');
+        ref.textContent = 'Reference: ' + payload.reference;
+        const detail = document.createElement('p');
+        detail.textContent = 'ACCN will contact you at the email you provided as capacity allows.';
+        panel.append(title,message,ref,detail);
+        form.replaceWith(panel);
+        panel.scrollIntoView({block:'nearest'});
+      } catch(err) {
+        if (btn) { btn.disabled = false; btn.innerHTML = original; }
+        const note = document.createElement('p');
+        note.className = 'form-small form-error';
+        note.setAttribute('role','alert');
+        note.textContent = (errorMessage || 'We could not confirm your submission. Please retry using the same form.') + ' If the problem continues, use the alternate inquiry form or email ACCN directly.';
+        form.appendChild(note);
+      }
+    });
+  }
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccn, {once:true}); else initAccn();
 
