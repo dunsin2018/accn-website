@@ -293,7 +293,7 @@ body:not(.accn-editorial-home).scrolled .site-header{box-shadow:rgba(7,40,31,.28
 .workforce-hero-copy .button-row{margin:27px 0 16px;gap:10px}
 .workforce-main .button,.workforce-highlight .button{min-height:48px}
 .workforce-hero-image{margin:0;position:relative;min-width:0}
-.workforce-hero-image img{width:100%;height:clamp(310px,37vw,510px);object-fit:cover;object-position:center}
+.workforce-hero-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% 65%;border-radius:50%}
 .workforce-hero-image figcaption{font-size:12px;color:#455c50;padding:9px 0;line-height:1.5}
 .workforce-note{font-size:13px;color:#4f6458;line-height:1.7}
 .workforce-status{background:var(--green);color:#fff;padding:23px 0}
@@ -320,5 +320,5 @@ body:not(.accn-editorial-home).scrolled .site-header{box-shadow:rgba(7,40,31,.28
 .workforce-form-card .agree input{flex-shrink:0}
 .workforce-form-card .form-small{font-size:13px;color:#40594b}
 .workforce-form-card .form-error{color:#942d20}
-@media(max-width:900px){.workforce-hero-grid{grid-template-columns:1fr;gap:28px}.workforce-hero{padding:44px 0}.workforce-hero-image img{height:clamp(220px,48vw,380px)}.workforce-highlight-grid{grid-template-columns:1fr;gap:24px}.workforce-paths{grid-template-columns:1fr;gap:25px}.workforce-main section[id]{scroll-margin-top:85px}}
+@media(max-width:900px){.workforce-hero-grid{grid-template-columns:1fr;gap:28px}.workforce-hero{padding:44px 0}.workforce-hero-image img{height:auto;aspect-ratio:4/3}.workforce-highlight-grid{grid-template-columns:1fr;gap:24px}.workforce-paths{grid-template-columns:1fr;gap:25px}.workforce-main section[id]{scroll-margin-top:85px}}
 @media(max-width:550px){.workforce-status .container{grid-template-columns:1fr;gap:8px}.workforce-hero-copy h1{font-size:clamp(40px,11vw,55px)}.workforce-hero-copy .button-row .button,.workforce-highlight-action .button{width:100%}.workforce-form-card{padding:24px 18px}.workforce-main .contact-grid>div:first-child h2{font-size:36px}.workforce-highlight{padding:34px 0}.workforce-highlight p:not(.overline):not(.section-label){font-size:15px}}
