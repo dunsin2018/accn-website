@@ -123,3 +123,26 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
   window.addEventListener('resize', onScroll, {passive:true});
   update();
 })();
+
+/* Homepage video: load Instagram embed only after a visitor taps play */
+(function(){
+  var btn = document.getElementById('accnVideoPlay');
+  var card = document.getElementById('accnVideoCard');
+  if(!btn || !card) return;
+  btn.addEventListener('click', function(){
+    var quote = document.createElement('blockquote');
+    quote.className = 'instagram-media';
+    quote.setAttribute('data-instgrm-permalink', 'https://www.instagram.com/reel/DhQ-1b0TdIF/?utm_source=ig_embed&utm_campaign=loading');
+    quote.setAttribute('data-instgrm-version', '14');
+    var link = document.createElement('a');
+    link.href = 'https://www.instagram.com/reel/DhQ-1b0TdIF/';
+    link.textContent = 'Watch this video by Hamed Toumassie (@hamed_toumassie) on Instagram';
+    quote.appendChild(link);
+    card.replaceChildren(quote);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.instagram.com/embed.js';
+    script.onload = function(){ if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+    document.body.appendChild(script);
+  });
+})();
