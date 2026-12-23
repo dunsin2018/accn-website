@@ -18,7 +18,7 @@ the site is plain HTML, CSS and JavaScript, with all images stored locally in `a
 
 ## Contact form (AppDeploy)
 All 15 general-inquiry topics use the same public endpoint, without visitor sign-in: https://api-v2.appdeploy.ai/app/accn-education-workforce-intake-3j5vx2/api/inquiries.
-Submissions are saved in a private database and the verified ACCN staff mailbox (accnnetwork.ca@gmail.com) receives an email notification with the topic and reference. The staff-only Website inquiries view shows the message, sender, notification status, retry control and test cleanup. Email failures do not erase saved inquiries. No general-inquiry acknowledgement email is sent to the visitor; the website confirms the saved reference instead.
+Submissions are saved in a private database and the verified ACCN staff mailbox (accnnetwork.ca@gmail.com) receives an email notification with the sender’s supplied name and email, full inquiry message, topic, reference, received timestamp, and reply-to address (if valid). The staff-only Website inquiries view shows the message, sender, notification status, retry control and test cleanup. Email failures do not erase saved inquiries. No general-inquiry acknowledgement email is sent to the visitor; the website confirms the saved reference instead.
 Alternate form: https://accn-education-workforce-intake-3j5vx2.v2.appdeploy.ai/#inquiry
 The old Formspree endpoint is no longer used by the public website. Any earlier inquiries must be checked separately in the previous Formspree dashboard.
 
